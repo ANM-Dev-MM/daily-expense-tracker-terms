@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Daily Expense Tracker</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --accent: #0f766e;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 36px 20px;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    header h1 { margin: 0 0 8px; font-size: 1.8rem; }
+    header p { margin: 0; color: #cbd5e1; font-size: 0.95rem; }
+    main { padding: 28px 20px 56px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    h2 {
+      margin-top: 24px;
+      color: var(--accent);
+      font-size: 1.15rem;
+    }
+    h2:first-child { margin-top: 0; }
+    p, li { color: var(--muted); }
+    .notice {
+      background: #fef3c7;
+      border-left: 4px solid #d97706;
+      padding: 12px 16px;
+      border-radius: 8px;
+      color: #78350f;
+      margin-top: 20px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding-bottom: 32px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Privacy Policy</h1>
+      <p>Daily Expense Tracker (<code>com.dailyexpensetracker.app</code>) &middot; Effective Date: December 29, 2026</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>1. Overview</h2>
+      <p>
+        <strong>Daily Expense Tracker</strong> is an offline-first personal finance and budgeting app.
+        We do not require user registration or operate a developer-owned cloud backend to store your accounting records.
+      </p>
+
+      <h2>2. Local-Only Data Storage</h2>
+      <p>
+        Accounts, categories, transactions, transfers, budgets, recurring rules, goals, debt logs, notes, tags, and
+        local backups are stored on your device using a SQLite database (Room) and local preferences.
+        Backup archiving is disabled (<code>allowBackup="false"</code>). Optional app lock PINs are hashed with PBKDF2
+        and protected via Android Keystore. Full SQLite database encryption (such as SQLCipher) is not enabled.
+      </p>
+
+      <h2>3. Optional Exchange Rate Sync</h2>
+      <p>
+        When exchange rate updates are enabled or triggered, the app may make HTTPS requests to
+        <code>https://open.er-api.com/v6/</code>. Standard network metadata (including your IP address) is part of
+        normal TLS communication; your balances, transactions, and notes are not transmitted.
+      </p>
+
+      <h2>4. Advertising &amp; Consent SDKs</h2>
+      <p>
+        When ads are enabled in release builds, the app uses <strong>Google Mobile Ads (AdMob)</strong> and the
+        <strong>Google User Messaging Platform (UMP) SDK</strong>. These SDKs may automatically collect or process
+        diagnostic signals, app interactions, device or advertising identifiers (where permitted), and approximate location
+        derived from IP address for advertising, analytics, and fraud prevention.
+      </p>
+      <p>
+        Where applicable, manage consent preferences inside the app under
+        <em>Settings &rarr; Privacy &amp; Ad Consent Options</em>. See
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.
+      </p>
+
+      <h2>5. Data Retention &amp; Deletion</h2>
+      <p>
+        You can delete entries, clear app storage, remove local JSON/CSV/PDF exports, or uninstall the app at any time.
+      </p>
+
+      <h2>6. Children's Privacy</h2>
+      <p>
+        This app is intended for adults (18+) and is not directed to children under 13.
+      </p>
+
+      <h2>7. Contact</h2>
+      <p>
+        Support Email: <strong>support@anyar.42web.io</strong><br />
+        Website / <code>app-ads.txt</code>: <a href="https://anyar.42web.io/app-ads.txt" target="_blank" rel="noopener noreferrer">https://anyar.42web.io/app-ads.txt</a>
+      </p>
+
+      <div class="notice">
+        <strong>Label Disclaimer:</strong> Any starter or user-editable account names (such as "KBZPay" or "WavePay")
+        are purely offline labels and do not indicate affiliation with or endorsement by any third-party provider.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Daily Expense Tracker. All rights reserved.
+  </footer>
+</body>
+</html>
