@@ -6,127 +6,239 @@
   <title>Privacy Policy — Daily Expense Tracker</title>
   <style>
     :root {
-      --bg: #f6f8fb;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #4b5563;
-      --accent: #0f766e;
-      --border: #e5e7eb;
+      --primary: #0B6E4F;
+      --bg: #F7FAF8;
+      --card: #FFFFFF;
+      --text: #181D1B;
+      --muted: #404944;
+      --border: #DCE5DF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #7DD8B8;
+        --bg: #101513;
+        --card: #1A201D;
+        --text: #DFE4E0;
+        --muted: #BFC9C3;
+        --border: #333C38;
+      }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
     }
-    header {
-      background: #0f172a;
-      color: #fff;
-      padding: 36px 20px;
-    }
-    .wrap { max-width: 860px; margin: 0 auto; }
-    header h1 { margin: 0 0 8px; font-size: 1.8rem; }
-    header p { margin: 0; color: #cbd5e1; font-size: 0.95rem; }
-    main { padding: 28px 20px 56px; }
-    section {
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    h1 {
+      margin-top: 0;
+      color: var(--primary);
+      font-size: 1.85rem;
+      line-height: 1.25;
     }
     h2 {
-      margin-top: 24px;
-      color: var(--accent);
-      font-size: 1.15rem;
+      margin-top: 28px;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
     }
-    h2:first-child { margin-top: 0; }
-    p, li { color: var(--muted); }
-    .notice {
-      background: #fef3c7;
-      border-left: 4px solid #d97706;
+    h3 {
+      margin-top: 16px;
+      margin-bottom: 6px;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+    .meta {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       padding: 12px 16px;
-      border-radius: 8px;
-      color: #78350f;
-      margin-top: 20px;
-    }
-    footer {
-      text-align: center;
+      font-size: 0.94rem;
       color: var(--muted);
+      margin-bottom: 20px;
+    }
+    a { color: var(--primary); }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
       font-size: 0.88rem;
-      padding-bottom: 32px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <h1>Privacy Policy</h1>
-      <p>Daily Expense Tracker (<code>com.anmdev.dailyexpensetracker</code>) &middot; Effective Date: December 29, 2026</p>
+  <main class="container">
+    <h1>Privacy Policy</h1>
+
+    <div class="meta">
+      <strong>App Name:</strong> Daily Expense Tracker<br />
+      <strong>Package Name:</strong> com.anmdev.dailyexpensetracker<br />
+      <strong>Developer:</strong> ANM Dev<br />
+      <strong>Contact Email:</strong> <a href="mailto:phyuphway451991@gmail.com">phyuphway451991@gmail.com</a><br />
+      <strong>Effective Date:</strong> December 30, 2026
     </div>
-  </header>
 
-  <main class="wrap">
-    <section>
-      <h2>1. Overview</h2>
-      <p>
-        <strong>Daily Expense Tracker</strong> is an offline-first personal finance and budgeting app.
-        We do not require user registration or operate a developer-owned cloud backend to store your accounting records.
-      </p>
+    <p>
+      <strong>ANM Dev</strong> built the <strong>Daily Expense Tracker</strong> Android application
+      (<code>com.anmdev.dailyexpensetracker</code>) as an offline-first personal finance utility.
+      This Privacy Policy explains what financial data stays strictly on your device and what
+      technical, analytics, crash-reporting, and advertising data is collected or processed by
+      integrated third-party services.
+    </p>
 
-      <h2>2. Local-Only Data Storage</h2>
-      <p>
-        Accounts, categories, transactions, transfers, budgets, recurring rules, goals, debt logs, notes, tags, and
-        local backups are stored on your device using a SQLite database (Room) and local preferences.
-        Backup archiving is disabled (<code>allowBackup="false"</code>). Optional app lock PINs are hashed with PBKDF2
-        and protected via Android Keystore. Full SQLite database encryption (such as SQLCipher) is not enabled.
-      </p>
+    <h2>1. No Account Registration &amp; Local Financial Data</h2>
+    <p>
+      Daily Expense Tracker does <strong>not</strong> require user registration, login, or cloud accounts.
+      ANM Dev does not operate servers that receive or store your personal financial records.
+    </p>
+    <ul>
+      <li>All accounts, wallet names, categories, transactions, transfers, exchange rates, budgets, recurring rules, financial goals, debt records, notes, and tags are stored <strong>locally on your device</strong> in an offline SQLite database (Room) and local preferences.</li>
+      <li>Backups (JSON, SQLite <code>.db</code>), automatic local folder backups (via Android Storage Access Framework), and exported statements (CSV, PDF) are created locally under your control and are never uploaded to ANM Dev.</li>
+      <li>Your personal financial amounts, account names, notes, and transaction details are <strong>never sent</strong> to Firebase Analytics, Firebase Crashlytics, or Google AdMob.</li>
+      <li>Automatic Android cloud backup is disabled (<code>allowBackup="false"</code>) to keep your local database and preferences private on your device.</li>
+      <li>If you choose to share an exported CSV or PDF file using Android's Sharesheet, the receiving app you select handles that file under its own privacy policy.</li>
+    </ul>
 
-      <h2>3. Optional Exchange Rate Sync</h2>
-      <p>
-        When exchange rate updates are enabled or triggered, the app may make HTTPS requests to
-        <code>https://open.er-api.com/v6/</code>. Standard network metadata (including your IP address) is part of
-        normal TLS communication; your balances, transactions, and notes are not transmitted.
-      </p>
+    <h2>2. Security &amp; App Lock</h2>
+    <ul>
+      <li>If you enable the optional 4–6 digit PIN lock, your PIN is <strong>never stored in plaintext</strong>. It is hashed using PBKDF2 with a random salt, wrapped via Android Keystore (AES/GCM), and stored locally on your device.</li>
+      <li>If you enable biometric unlock, authentication is handled solely by Android's system <code>BiometricPrompt</code> API. The app never reads, stores, or transmits your fingerprint or biometric data.</li>
+      <li>When PIN lock is enabled, Android's <code>FLAG_SECURE</code> window flag is enabled to hide financial screens from recent-apps previews.</li>
+      <li>Please note that while your PIN credential is protected with PBKDF2 and Android Keystore, the local SQLite database file itself is not encrypted with SQLCipher. We recommend protecting your device with a system screen lock.</li>
+    </ul>
 
-      <h2>4. Advertising &amp; Consent SDKs</h2>
-      <p>
-        When ads are enabled in release builds, the app uses <strong>Google Mobile Ads (AdMob)</strong> and the
-        <strong>Google User Messaging Platform (UMP) SDK</strong>. These SDKs may automatically collect or process
-        diagnostic signals, app interactions, device or advertising identifiers (where permitted), and approximate location
-        derived from IP address for advertising, analytics, and fraud prevention.
-      </p>
-      <p>
-        Where applicable, manage consent preferences inside the app under
-        <em>Settings &rarr; Privacy &amp; Ad Consent Options</em>. See
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.
-      </p>
+    <h2>3. Optional Online Exchange Rate Sync</h2>
+    <p>
+      When you trigger exchange rate synchronization (or allow scheduled periodic sync while online),
+      the app sends a standard HTTPS request to a public exchange-rate API
+      (<code>https://open.er-api.com/v6/</code>) containing only the requested base currency code.
+      No account balances, transaction notes, categories, or personal financial entries are transmitted.
+      As with any internet request, the API provider receives standard network metadata such as your IP address.
+    </p>
 
-      <h2>5. Data Retention &amp; Deletion</h2>
-      <p>
-        You can delete entries, clear app storage, remove local JSON/CSV/PDF exports, or uninstall the app at any time.
-      </p>
+    <h2>4. Third-Party Services (Firebase, AdMob &amp; Google Play)</h2>
+    <p>
+      To improve stability, understand app usage, support development through ads, and provide Play
+      Store features, the app integrates the following Google services. Data sent by these SDKs is
+      encrypted in transit over HTTPS/TLS.
+    </p>
 
-      <h2>6. Children's Privacy</h2>
-      <p>
-        This app is intended for adults (18+) and is not directed to children under 13.
-      </p>
+    <h3>A. Google Analytics for Firebase</h3>
+    <p>
+      We use Google Analytics for Firebase to understand aggregate app usage and improve features.
+      It automatically collects technical and usage information, including:
+    </p>
+    <ul>
+      <li><em>App interactions / usage events</em> (app launches, screen views, sessions, and basic feature interactions — excluding personal financial entries or notes)</li>
+      <li><em>Device or other identifiers</em> (Firebase app-instance identifier and, where permitted, the Google Advertising ID)</li>
+      <li><em>Approximate location</em> (derived from masked/anonymized IP address)</li>
+      <li><em>Device and app metadata</em> (device model, OS version, language, app version)</li>
+    </ul>
+    <p>
+      For details on how Google collects and processes data from partner apps, see
+      <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/partner-sites</a>.
+    </p>
 
-      <h2>7. Contact</h2>
-      <p>
-        Support Email: <strong>phyuphway451991@gmail.com</strong><br />
-      </p>
+    <h3>B. Firebase Crashlytics</h3>
+    <p>
+      We use Firebase Crashlytics to detect crashes, analyze errors, and improve app stability.
+      When a crash or non-fatal error occurs, Crashlytics automatically collects:
+    </p>
+    <ul>
+      <li><em>Crash logs</em> (stack traces and exception details)</li>
+      <li><em>Diagnostics</em> (device model, OS version, orientation, free RAM/storage, app version, and crash state)</li>
+      <li><em>Device or other identifiers</em> (Crashlytics installation UUID)</li>
+    </ul>
+    <p>
+      Crashlytics retains crash reports for a limited period (typically 90 days) to help us diagnose and fix bugs.
+    </p>
 
-      <div class="notice">
-        <strong>Label Disclaimer:</strong> Any starter or user-editable account names (such as "E-Wallet" or "E-Money")
-        are purely offline labels and do not indicate affiliation with or endorsement by any third-party provider.
-      </div>
-    </section>
+    <h3>C. Google Mobile Ads SDK (AdMob)</h3>
+    <p>
+      The app displays Banner, Native, App Open, and Interstitial advertisements via Google AdMob.
+      Depending on your region and consent choices, AdMob may automatically collect and share:
+    </p>
+    <ul>
+      <li><em>Approximate location</em> (inferred from IP address)</li>
+      <li><em>App interactions</em> (ad impressions, clicks, and app launches)</li>
+      <li><em>Device or other identifiers</em> (such as the Google Advertising ID)</li>
+      <li><em>Diagnostics</em> (for ad performance, analytics, and fraud prevention)</li>
+    </ul>
+
+    <h3>D. Google User Messaging Platform (UMP)</h3>
+    <p>
+      UMP manages regional privacy consent forms (such as GDPR/EEA/UK/US state privacy options).
+      Where required, you can review or update your ad consent choices anytime inside the app under
+      <em>Settings &rarr; Privacy &amp; Ad Consent Options</em>.
+    </p>
+
+    <h3>E. Google Play In-App Updates &amp; In-App Review</h3>
+    <p>
+      Used solely to check for optional app updates and to present Google Play's native review dialog
+      after sufficient app usage.
+    </p>
+
+    <p>
+      Additional Google privacy resources:<br />
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a><br />
+      <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/ads</a><br />
+      <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">https://firebase.google.com/support/privacy</a>
+    </p>
+
+    <h2>5. Device Permissions Used</h2>
+    <ul>
+      <li><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>: Used for optional exchange-rate sync, connectivity checks, Firebase Analytics/Crashlytics, Google Play updates/reviews, and loading consented ads.</li>
+      <li><code>POST_NOTIFICATIONS</code> (Android 13+): Optional permission used solely for local budget alerts, recurring payment reminders, daily reminders, and weekly/monthly summaries you enable.</li>
+      <li><code>USE_BIOMETRIC</code>: Used solely when you enable optional biometric unlock.</li>
+      <li><code>com.google.android.gms.permission.AD_ID</code>: Used by Google Mobile Ads SDK and Google Analytics for Firebase (where permitted) for advertising, analytics, and fraud prevention.</li>
+    </ul>
+
+    <h2>6. Data Retention &amp; Deletion</h2>
+    <ul>
+      <li><strong>Local financial data:</strong> You can edit or delete individual transactions, accounts, categories, budgets, goals, and debts directly inside the app. Clearing app storage or uninstalling the app permanently removes all local database records and preferences.</li>
+      <li><strong>Exported backups:</strong> Delete any JSON, CSV, PDF, or <code>.db</code> files directly from your device storage or chosen backup folder.</li>
+      <li><strong>Advertising &amp; analytics identifiers:</strong> You can reset or delete your Google Advertising ID and limit ad personalization in Android Settings under <em>Settings &rarr; Google &rarr; Ads</em>. Where applicable, adjust consent in <em>Settings &rarr; Privacy &amp; Ad Consent Options</em>.</li>
+      <li><strong>Crash &amp; diagnostic reports:</strong> Automatically purged by Firebase Crashlytics after its standard retention period (typically 90 days). For inquiries regarding data deletion, contact us using the email below.</li>
+    </ul>
+
+    <h2>7. Children's Privacy</h2>
+    <p>
+      Daily Expense Tracker is designed as a general personal finance utility for adults and is not
+      directed to children under the age of 13. ANM Dev does not knowingly collect personal information
+      from children.
+    </p>
+
+    <h2>8. Changes to This Privacy Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time to reflect app updates, new SDKs, or
+      legal/policy requirements. Any changes will be posted on this page with an updated effective date.
+    </p>
+
+    <h2>9. Contact Us</h2>
+    <p>
+      If you have questions, feedback, or privacy requests, please contact:<br />
+      <strong>Developer:</strong> ANM Dev<br />
+      <strong>Email:</strong> <a href="mailto:phyuphway451991@gmail.com">phyuphway451991@gmail.com</a>
+    </p>
+
+    <footer>
+      &copy; 2026 ANM Dev. All rights reserved.
+    </footer>
   </main>
-
-  <footer>
-    &copy; 2026 Daily Expense Tracker. All rights reserved.
-  </footer>
 </body>
 </html>
